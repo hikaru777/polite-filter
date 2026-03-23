@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "type": "command",
+        "command": "$HOME/.polite-filter/scripts/polite-filter.sh",
+        "timeout": 15
+      }
+    ]
+  }
+}
