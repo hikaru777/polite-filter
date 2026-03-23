@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-INSTALL_DIR="$HOME/.polite-filter"
+INSTALL_DIR="$HOME/.prompt-boost"
 SETTINGS_FILE="$HOME/.claude/settings.json"
 
-echo "polite-filter をアンインストールします..."
+echo "prompt-boost をアンインストールします..."
 
 # Remove installed scripts
 if [ -d "$INSTALL_DIR" ]; then
@@ -16,7 +16,10 @@ fi
 if [ -f "$SETTINGS_FILE" ]; then
   updated=$(cat "$SETTINGS_FILE" | jq '
     if .hooks.UserPromptSubmit then
-      .hooks.UserPromptSubmit |= map(select(.command != "$HOME/.polite-filter/scripts/polite-filter.sh"))
+      .hooks.UserPromptSubmit |= map(
+        .hooks |= map(select(.command != "$HOME/.prompt-boost/scripts/prompt-boost.sh"))
+        | select(.hooks | length > 0)
+      )
       | if .hooks.UserPromptSubmit == [] then del(.hooks.UserPromptSubmit) else . end
       | if .hooks == {} then del(.hooks) else . end
     else . end
